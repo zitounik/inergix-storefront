@@ -1,0 +1,26 @@
+# WordPress core & configuration — never commit
+wp-config.php
+wp-config-sample.php
+*.sql
+*.sql.gz
+.env
+.env.*
+
+# Logs, backups and archives
+*.log
+*.bak
+*.zip
+*.tar.gz
+*.7z
+
+# Dependencies (not used by this theme, kept out of the repo)
+/node_modules/
+/vendor/
+
+# Operating system / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.sublime-*

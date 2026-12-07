@@ -1,0 +1,415 @@
+/* ==========================================================================
+   INERGIX – FAQ page
+   Uses the same tokens and rhythm as the inner-page design layer.
+   ========================================================================== */
+
+body.ix-faq-page {
+	background: #fff;
+}
+
+body.ix-faq-page #content {
+	padding: 0;
+}
+
+body.ix-faq-page .ix-faq-main {
+	padding: 0 0 90px;
+}
+
+/* Hero ------------------------------------------------------------------- */
+.ix-faq-hero {
+	padding: 64px 0 60px;
+	background: linear-gradient(118deg, #edfafe 0%, #e8f8fe 52%, #f5fcff 100%);
+}
+
+.ix-faq-eyebrow {
+	display: inline-block;
+	margin: 0;
+	padding: 7px 15px;
+	border-radius: 999px;
+	background: #e9f9fe;
+	color: var(--ix-primary-ink);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.ix-faq-title {
+	margin: 18px 0 0;
+	font-size: clamp(30px, 3.8vw, 54px);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: var(--ix-dark);
+}
+
+.ix-faq-lead {
+	max-width: 760px;
+	margin: 16px 0 0;
+	font-size: 18px;
+	line-height: 1.65;
+	color: #565656;
+}
+
+/* Layout ----------------------------------------------------------------- */
+.ix-faq-body {
+	padding-top: 64px;
+}
+
+.ix-faq-grid {
+	display: grid;
+	grid-template-columns: 280px minmax(0, 1fr);
+	gap: 48px;
+	align-items: start;
+}
+
+.ix-faq-aside {
+	position: sticky;
+	top: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.ix-faq-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 22px;
+	border: 1px solid var(--ix-border);
+	border-radius: var(--ix-radius);
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(17, 17, 17, 0.045);
+}
+
+.ix-faq-nav-title {
+	margin: 0 0 8px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ix-muted);
+}
+
+.ix-faq-nav a {
+	padding: 9px 12px;
+	border-radius: 10px;
+	font-size: 15px;
+	font-weight: 500;
+	color: var(--ix-text);
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ix-faq-nav a:hover,
+.ix-faq-nav a:focus-visible {
+	background: #eaf9fe;
+	color: var(--ix-primary-ink);
+}
+
+.ix-faq-help {
+	padding: 24px;
+	border-radius: var(--ix-radius);
+	background: var(--ix-dark);
+	color: #fff;
+}
+
+.ix-faq-help-title {
+	margin: 0 0 6px;
+	font-size: 18px;
+	font-weight: 700;
+	color: #fff;
+}
+
+.ix-faq-help p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.ix-faq-help .ix-btn {
+	width: 100%;
+	margin-top: 16px;
+	background: var(--ix-primary);
+	color: var(--ix-on-primary);
+}
+
+.ix-faq-help .ix-btn:hover {
+	background: #0093c9;
+}
+
+.ix-faq-help-mail {
+	display: block;
+	margin-top: 12px;
+	font-size: 14px;
+	color: #fff;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Questions -------------------------------------------------------------- */
+.ix-faq-group {
+	margin: 0 0 44px;
+	scroll-margin-top: 90px;
+}
+
+.ix-faq-group:last-child {
+	margin-bottom: 0;
+}
+
+.ix-faq-group h2 {
+	margin: 0 0 18px;
+	font-size: clamp(24px, 2.2vw, 32px);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+	color: var(--ix-dark);
+}
+
+.ix-faq-item {
+	margin: 0 0 12px;
+	border: 1px solid var(--ix-border);
+	border-radius: 16px;
+	background: #fff;
+	overflow: hidden;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ix-faq-item:hover,
+.ix-faq-item[open] {
+	border-color: rgba(0, 174, 239, 0.3);
+	box-shadow: 0 10px 28px rgba(0, 174, 239, 0.08);
+}
+
+.ix-faq-item summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+	padding: 20px 24px;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--ix-dark);
+	cursor: pointer;
+	list-style: none;
+}
+
+.ix-faq-item summary::-webkit-details-marker {
+	display: none;
+}
+
+.ix-faq-item summary:focus-visible {
+	outline: 2px solid var(--ix-primary-ink);
+	outline-offset: -2px;
+}
+
+.ix-faq-toggle {
+	position: relative;
+	flex: 0 0 auto;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: #eaf9fe;
+}
+
+.ix-faq-toggle::before,
+.ix-faq-toggle::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 10px;
+	height: 2px;
+	border-radius: 2px;
+	background: var(--ix-primary);
+	transform: translate(-50%, -50%);
+	transition: transform 0.2s ease;
+}
+
+.ix-faq-toggle::after {
+	transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.ix-faq-item[open] .ix-faq-toggle::after {
+	transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.ix-faq-a {
+	padding: 0 24px 22px;
+}
+
+.ix-faq-a p {
+	max-width: 78ch;
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.7;
+	color: #5c5c5c;
+}
+
+/* CTA -------------------------------------------------------------------- */
+.ix-faq-cta {
+	margin-top: 80px;
+	padding: 64px 30px;
+	border-radius: 24px;
+	background: linear-gradient(118deg, #061634 0%, #0a3a63 60%, #00aeef 130%);
+	text-align: center;
+}
+
+.ix-faq-cta h2 {
+	margin: 0;
+	font-size: clamp(26px, 2.4vw, 36px);
+	font-weight: 700;
+	line-height: 1.2;
+	color: #fff;
+}
+
+.ix-faq-cta p {
+	max-width: 640px;
+	margin: 14px auto 0;
+	font-size: 17px;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.ix-faq-cta-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px;
+	margin-top: 26px;
+}
+
+.ix-faq-cta .ix-btn {
+	height: 48px;
+	padding: 0 28px;
+	border-radius: 999px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.ix-faq-cta .ix-btn--white {
+	background: #fff;
+	color: var(--ix-primary-ink);
+}
+
+.ix-faq-cta .ix-btn--white:hover {
+	background: var(--ix-dark);
+	color: #fff;
+}
+
+.ix-faq-cta-ghost {
+	border: 1px solid rgba(255, 255, 255, 0.55);
+	background: transparent;
+	color: #fff;
+}
+
+.ix-faq-cta-ghost:hover {
+	border-color: #fff;
+	background: #fff;
+	color: var(--ix-primary-ink);
+}
+
+/* Responsive ------------------------------------------------------------- */
+@media (max-width: 1024px) {
+	.ix-faq-hero {
+		padding: 52px 0 48px;
+	}
+
+	.ix-faq-body {
+		padding-top: 52px;
+	}
+
+	.ix-faq-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 32px;
+	}
+
+	.ix-faq-aside {
+		position: static;
+		flex-direction: row;
+		align-items: stretch;
+		gap: 16px;
+	}
+
+	.ix-faq-nav {
+		flex: 1;
+	}
+
+	.ix-faq-help {
+		flex: 0 0 300px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+}
+
+@media (max-width: 768px) {
+	.ix-faq-hero {
+		padding: 42px 0 38px;
+	}
+
+	.ix-faq-body {
+		padding-top: 44px;
+	}
+
+	.ix-faq-aside {
+		flex-direction: column;
+	}
+
+	.ix-faq-help {
+		flex: none;
+	}
+
+	.ix-faq-item summary {
+		padding: 18px 20px;
+		font-size: 16px;
+	}
+
+	.ix-faq-a {
+		padding: 0 20px 20px;
+	}
+
+	.ix-faq-group {
+		margin-bottom: 36px;
+		scroll-margin-top: 76px;
+	}
+
+	.ix-faq-cta {
+		margin-top: 56px;
+		padding: 48px 22px;
+		border-radius: 20px;
+	}
+
+	.ix-faq-cta p {
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 600px) {
+	.ix-faq-title {
+		font-size: 27px;
+	}
+
+	.ix-faq-lead {
+		font-size: 16px;
+	}
+
+	.ix-faq-nav {
+		padding: 16px;
+	}
+
+	.ix-faq-nav a {
+		padding: 8px 10px;
+	}
+
+	.ix-faq-cta-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.ix-faq-cta .ix-btn {
+		width: 100%;
+	}
+}
